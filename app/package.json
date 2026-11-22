@@ -1,0 +1,33 @@
+{
+  "name": "qday-readiness-scanner",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/bech32.test.ts test/score.test.ts",
+    "sign-mint": "tsx scripts/sign-mint.ts"
+  },
+  "dependencies": {
+    "@qorechain/pqc": "^0.2.3",
+    "@qorechain/qorex-types": "^0.1.0",
+    "@qorechain/qoresign": "^0.2.0",
+    "cosmjs-types": "^0.9.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "viem": "^2.21.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "@types/node": "^22.0.0",
+    "@vitejs/plugin-react": "^4.3.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vite": "^5.4.0"
+  },
+  "engines": { "node": ">=22" }
+}
