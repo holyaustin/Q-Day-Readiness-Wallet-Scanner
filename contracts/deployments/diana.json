@@ -1,0 +1,9 @@
+{
+  "network": "qorechain-diana",
+  "evmChainId": 9800,
+  "contract": "QDayReadinessBadge",
+  "address": "0x0b1259c0eD8384eCA921be66b03eA42Ba4e8B424",
+  "deployer": "0x099DA5ABAA1B34A01662C1eAD7306D7481710118",
+  "deployTx": "0x20c3f92241fa04f9b44bdb46d2f0b7a063354df11f9e7b016623617fbf8b9dd4",
+  "block": 10785251
+}

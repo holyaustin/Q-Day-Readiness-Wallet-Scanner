@@ -96,8 +96,8 @@ export function App() {
         {report && !report.mintable && <div className="bad">Key binding is {report.lines[0].points}/35. The contract only mints for a registered, possession-proven ML-DSA-87 key.</div>}
         <div className="row"><button onClick={prepare} disabled={!report?.mintable || !wallet?.evmAddress || !!busy}>Prepare mint request</button></div>
         {request && <>
-          <div className="mute">The ML-DSA-87 signature must come from your post-quantum key. QoreX cannot sign arbitrary messages yet, so run this locally with your throwaway testnet mnemonic:</div>
-          <pre>{`cd app && cp .env.example .env   # set QORE_MNEMONIC + VITE_BADGE_ADDRESS\npnpm sign-mint mint-request.json --send`}</pre>
+          <div className="mute">The ML-DSA-87 signature must come from your post-quantum key. QoreX cannot sign arbitrary messages yet, so run this locally with your throwaway testnet account:</div>
+          <pre>{`cd app   # .env: PRIVATE_KEY + QORE_PQC_RECOVERY_CODE (or QORE_MNEMONIC) + VITE_BADGE_ADDRESS\npnpm sign-mint mint-request.json --send`}</pre>
           <div className="row"><button className="ghost" onClick={() => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([request], { type: "application/json" })); a.download = "mint-request.json"; a.click(); }}>Download mint-request.json</button></div>
           <div className="mute">Or paste the signature printed by <code>pnpm sign-mint</code> (without <code>--send</code>) and submit from a wallet that can send EVM transactions:</div>
           <textarea rows={3} placeholder="0x… (4627-byte ML-DSA-87 signature)" value={sig} onChange={(e) => setSig(e.target.value)} />

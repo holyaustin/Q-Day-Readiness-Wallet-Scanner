@@ -26,9 +26,11 @@ The rubric is this project's own (QoreChain publishes none); see `app/src/lib/au
 4. The three non-key components are **attested** by the minter (hash stored as `auditHash`); only key binding is proven on-chain.
 5. Precompiles are **testnet only**; on mainnet `mint()` fails closed (`PrecompileInactive`).
 
+> Full deploy + test walkthrough with E2E test cases: **docs/DEPLOY_AND_TEST.md**
+
 ## Layout
 ```
-contracts/   Foundry: src/QDayReadinessBadge.sol, test/ (unit + fork), script/Deploy.s.sol
+contracts/   Foundry: src/QDayReadinessBadge.sol, test/ (unit + fuzz), script/Deploy.s.sol
 app/         Vite + React + viem: src/lib (bech32, audit, contract, wallet), scripts/sign-mint.ts, test/
 docs/        (put your hybrid-tx evidence here)
 ```
@@ -41,15 +43,14 @@ docs/        (put your hybrid-tx evidence here)
 ## Tests
 ```bash
 cd contracts
-forge test                                   # 36 unit + fuzz tests, offline (fork tests auto-skip)
-forge test --match-path "test/fork/*" --fork-url https://evm-testnet.qore.host -vv      # REAL precompiles
-QDAY_REGISTERED_ACCOUNT=0xYourRegisteredEvmAddr forge test --match-path "test/fork/*" --fork-url https://evm-testnet.qore.host -vv
-cd ../app && pnpm test                       # scoring / bech32 tests (Node 22, no install needed)
+forge test                                   # 36 unit + fuzz tests, offline 
+cd ../app && pnpm live-check     # REAL precompiles via eth_call (forge fork cannot reach them)
+pnpm test                         # scoring / bech32 tests (Node 22, no install needed)
 ```
 **What is real vs. stand-in:** the badge contract, OpenZeppelin ERC-721, soulbound rules, nonces, deadlines and tokenURI
 run for real in every test. A local EVM has no QoreChain precompiles, so the unit tests etch two *stand-ins* at `0x…0a01/0a02`
-(`test/utils/PqcStandIns.sol`; the same technique QoreChain's own workshop uses). The fork tests call the **genuine** testnet
-precompiles with no mocking.
+(`test/utils/PqcStandIns.sol`; the same technique QoreChain's own workshop uses). `pnpm live-check` calls the **genuine** testnet precompiles over `eth_call` with no mocking
+(Foundry forks cannot, because QoreChain precompiles run only inside the node).
 
 ## Deploy (testnet)
 Prereqs for any EVM tx on QoreChain: funded account ([faucet](https://dashboard.qorechain.io/faucet)), registered ML-DSA-87 key
